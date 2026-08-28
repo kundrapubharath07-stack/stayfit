@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayFit - Elevate Your Fitness</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal">
+    <div class="modal-card">
+      <div class="brand-logo">
+        <i class="fa-solid fa-dumbbell"></i> StayFit
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Log in to access your fitness dashboard</p>
+
+      <form id="login-form">
+        <div class="input-group">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" placeholder="Email Address" required />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Application Header -->
+  <header class="app-header">
+    <div class="logo">
+      <i class="fa-solid fa-dumbbell"></i>
+      <span>StayFit</span>
+    </div>
+    <div class="user-profile">
+      <i class="fa-solid fa-user-circle"></i>
+      <span id="user-display">Athlete</span>
+      <button id="logout-btn" class="btn-sm"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </header>
+
+  <!-- Dashboard Container -->
+  <main class="dashboard">
+    <div class="dashboard-grid">
+      
+      <!-- Step Tracker (Green) -->
+      <section class="card card-green">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-person-walking"></i></div>
+          <h3>Step Tracker</h3>
+        </div>
+        <div class="card-body">
+          <div class="metric">
+            <span id="step-count">0</span>
+            <span class="unit">steps</span>
+          </div>
+          <p id="sensor-status" class="status">Initializing Motion Sensors...</p>
+          <button id="toggle-pedometer" class="btn-action">Start Auto-Tracking</button>
+        </div>
+      </section>
+
+      <!-- Water Counter (Blue) -->
+      <section class="card card-blue">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-bottle-water"></i></div>
+          <h3>Water Counter</h3>
+        </div>
+        <div class="card-body">
+          <div class="metric">
+            <span id="water-count">0</span>
+            <span class="unit">/ 3000 ml</span>
+          </div>
+          <div class="progress-bar">
+            <div id="water-progress" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="action-row">
+            <button onclick="addWater(250)" class="btn-action">+250 ml</button>
+            <button onclick="addWater(500)" class="btn-action">+500 ml</button>
+            <button onclick="resetWater()" class="btn-action btn-outline">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diet Analyzer (Yellow) -->
+      <section class="card card-yellow">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+          <h3>Diet Analyzer</h3>
+        </div>
+        <div class="card-body">
+          <div class="input-inline">
+            <input type="text" id="food-input" placeholder="e.g., 2 eggs, 1 apple, rice" />
+            <button onclick="analyzeDiet()" class="btn-action">Analyze</button>
+          </div>
+          <div class="macro-grid">
+            <div class="macro-item">
+              <span id="diet-calories" class="macro-val">0</span>
+              <span class="macro-label">Calories</span>
+            </div>
+            <div class="macro-item">
+              <span id="diet-protein" class="macro-val">0g</span>
+              <span class="macro-label">Protein</span>
+            </div>
+            <div class="macro-item">
+              <span id="diet-carbs" class="macro-val">0g</span>
+              <span class="macro-label">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <span id="diet-fat" class="macro-val">0g</span>
+              <span class="macro-label">Fat</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gym & Workout (Purple Accent) -->
+      <section class="card card-purple">
+        <div class="card-header">
+          <div class="card-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+          <h3>Gym & Workout</h3>
+        </div>
+        <div class="card-body">
+          <div class="weekly-schedule">
+            <h4>Weekly Plan</h4>
+            <div class="days-row">
+              <span class="day-badge">Mon: Chest</span>
+              <span class="day-badge">Tue: Back</span>
+              <span class="day-badge">Wed: Legs</span>
+              <span class="day-badge">Thu: Arms</span>
+              <span class="day-badge">Fri: Cardio</span>
+            </div>
+          </div>
+          
+          <div class="workout-tracker">
+            <h4>Log Activity</h4>
+            <div class="input-inline">
+              <select id="workout-type">
+                <option value="weightlifting">Weightlifting</option>
+                <option value="treadmill">Running / Treadmill</option>
+                <option value="cycling">Cycling</option>
+                <option value="hiit">HIIT Circuit</option>
+              </select>
+              <input type="number" id="workout-duration" placeholder="Mins" min="1" />
+              <button onclick="logWorkout()" class="btn-action">Log</button>
+            </div>
+          </div>
+
+          <div class="burn-result">
+            <span>Estimated Burned: </span>
+            <strong id="burned-calories">0 kcal</strong>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
